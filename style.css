@@ -1517,3 +1517,8 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* ================= PERFORMANCE HELPERS ================= */
+
+/* <picture> wrappers should not affect existing image layout rules */
+picture { display: contents; }
