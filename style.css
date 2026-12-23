@@ -946,11 +946,11 @@ footer {
 }
 
 .work-grid-video,
+.work-grid-design,
 .result-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.work-grid-design,
 .work-grid-web {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
