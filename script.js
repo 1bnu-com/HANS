@@ -62,7 +62,7 @@ navLinks.forEach(link => {
 
 // ================= ACTIVE NAV =================
 
-const sections = document.querySelectorAll("section");
+const sections = document.querySelectorAll("section.section, section.hero");
 const links = document.querySelectorAll("nav a");
 
 window.addEventListener("scroll", () => {
@@ -95,7 +95,7 @@ window.addEventListener("scroll", () => {
 // ================= SCROLL REVEAL =================
 
 const revealElements = document.querySelectorAll(
-    ".section-heading, .about-grid, .service-card, .featured-project, .experience-item, .tools-list, .contact-box"
+    ".section-heading, .about-grid, .service-card, .work-group-head, .experience-item, .tools-list, .contact-box"
 );
 
 const revealObserver = new IntersectionObserver(
@@ -126,73 +126,57 @@ revealElements.forEach(element => {
 });
 
 
-// ================= FMB LIGHTBOX =================
+// ================= IMAGE LIGHTBOX =================
 
-const fmbPreview = document.querySelector(".fmb-preview");
-const fmbLightbox = document.getElementById("fmbLightbox");
-const lightboxClose = fmbLightbox.querySelector(".lightbox-close");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = lightbox.querySelector("img");
+const lightboxClose = lightbox.querySelector(".lightbox-close");
 let previousFocus;
 
-const closeFmbLightbox = () => {
-    fmbLightbox.classList.remove("is-open");
-    fmbLightbox.setAttribute("aria-hidden", "true");
+const closeLightbox = () => {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("lightbox-open");
     previousFocus?.focus();
 };
 
-fmbPreview.addEventListener("click", () => {
-    previousFocus = document.activeElement;
-    fmbLightbox.classList.add("is-open");
-    fmbLightbox.setAttribute("aria-hidden", "false");
-    document.body.classList.add("lightbox-open");
-    lightboxClose.focus();
+document.querySelectorAll(".work-zoom").forEach(button => {
+    button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        previousFocus = button;
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("lightbox-open");
+        lightboxClose.focus();
+    });
 });
 
-lightboxClose.addEventListener("click", closeFmbLightbox);
-
-fmbLightbox.addEventListener("click", event => {
-    if (event.target === fmbLightbox) {
-        closeFmbLightbox();
+lightbox.addEventListener("click", event => {
+    if (event.target !== lightboxImage) {
+        closeLightbox();
     }
 });
 
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && fmbLightbox.classList.contains("is-open")) {
-        closeFmbLightbox();
+    if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+        closeLightbox();
     }
 });
 
 
-// ================= CINEMATIC VIDEO OVERLAY =================
+// ================= ONE VIDEO AT A TIME =================
 
-document.querySelectorAll(".video-preview").forEach(videoPreview => {
-    const video = videoPreview.querySelector("video");
-    const overlay = videoPreview.querySelector(".video-start-overlay");
+const videos = document.querySelectorAll("video");
 
-    if (!overlay) {
-        return;
-    }
-
-    const loadVideo = () => {
-        if (video.src) {
-            return;
-        }
-
-        video.src = video.dataset.video;
-        video.load();
-    };
-
-    overlay.addEventListener("click", () => {
-        loadVideo();
-        videoPreview.classList.add("has-started");
-        video.play();
-    });
-
-    video.addEventListener("click", loadVideo, { once: true });
-
+videos.forEach(video => {
     video.addEventListener("play", () => {
-        loadVideo();
-        videoPreview.classList.add("has-started");
+        videos.forEach(other => {
+            if (other !== video) {
+                other.pause();
+            }
+        });
     });
 });
 
