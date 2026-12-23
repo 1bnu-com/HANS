@@ -695,6 +695,14 @@ body.menu-open {
     color: white;
     background: var(--bg);
     transition: opacity .45s ease, visibility .45s ease;
+    /* Hides the loader even if script.js is slow to arrive. */
+    animation: loader-out .45s ease 2s forwards;
+}
+@keyframes loader-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 .page-loader > span {
     font: 700 28px/1 var(--font-display);

@@ -183,7 +183,6 @@ videos.forEach(video => {
 
 // ================= PAGE LOADER =================
 
-window.addEventListener("load", () => {
-    document.body.classList.add("page-ready");
-    document.getElementById("pageLoader").setAttribute("aria-hidden", "true");
-});
+// Runs as soon as the HTML is ready; images and videos keep loading behind it.
+document.body.classList.add("page-ready");
+document.getElementById("pageLoader").setAttribute("aria-hidden", "true");
