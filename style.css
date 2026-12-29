@@ -283,127 +283,89 @@ nav a.active {
 /* HERO VISUAL */
 
 .hero-visual {
-    position: relative;
-    height: 500px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+    height: 540px;
     min-width: 0;
 }
 
-.visual-card {
-    width: min(340px, 82%);
-    height: 430px;
-    background: radial-gradient(ellipse at top right, rgba(255,107,44,.16), transparent 65%), linear-gradient(145deg, #23282a, #101314);
-    border: 1px solid var(--border);
-    transform: rotate(4deg);
-    padding: 25px;
+.hero-tile {
     position: relative;
-    box-shadow: 0 40px 100px rgba(0,0,0,.7);
-    border-radius: 20px;
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.dots {
-    display: flex;
-    gap: 5px;
-}
-
-.dots span {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #555;
-}
-
-.visual-content {
-    position: absolute;
-    left: 40px;
-    bottom: 60px;
-}
-
-.circle {
-    width: 90px;
-    height: 90px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.circle span {
-    font-family: var(--font-display);
-    font-size: 45px;
-    color: var(--accent);
-}
-
-.visual-content h3 {
-    font-family: var(--font-display);
-    font-size: 42px;
-    line-height: .95;
-}
-
-.visual-content p {
-    margin-top: 20px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.card-number {
-    position: absolute;
-    bottom: 25px;
-    right: 25px;
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.floating-card {
-    position: absolute;
-    background: rgba(23, 28, 30, .96);
-    backdrop-filter: blur(15px);
-    border: 1px solid var(--border);
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.5);
-}
-
-.floating-card i {
-    color: var(--accent);
-    font-size: 18px;
-}
-
-.floating-card strong {
     display: block;
+    overflow: hidden;
+    min-height: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    transition: border-color .25s ease;
+}
+
+.hero-tile:hover {
+    border-color: var(--accent);
+}
+
+.hero-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-tile > span {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(9, 10, 11, .86);
     font-size: 12px;
+    font-weight: 600;
 }
 
-.floating-card small {
-    color: var(--muted);
-    font-size: 10px;
+.tile-ai {
+    grid-area: 1 / 1 / 9 / 2;
 }
 
-.card-one {
-    top: 62px;
-    right: 0;
+.tile-web {
+    grid-area: 9 / 1 / 13 / 2;
 }
 
-.card-two {
-    bottom: 54px;
-    left: 0;
+.tile-ads {
+    grid-area: 1 / 2 / 5 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 18px;
+    background: var(--accent);
+    color: #18100b;
+}
+
+.tile-ads strong {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 3.6vw, 50px);
+    line-height: 1;
+    letter-spacing: -.04em;
+}
+
+.tile-ads small {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.tile-motion {
+    grid-area: 5 / 2 / 13 / 3;
+}
+
+.tile-web img {
+    object-position: 6% 50%;
+}
+
+.tile-motion img {
+    object-position: 50% 30%;
 }
 
 
@@ -1461,40 +1423,8 @@ a.work-media:hover,
         align-items: stretch;
     }
     .hero-visual {
-        height: 420px;
-    }
-    .visual-card {
-        height: 360px;
-        padding: 22px;
-    }
-    .visual-content {
-        left: 26px;
-        bottom: 42px;
-    }
-    .visual-content h3 {
-        font-size: 36px;
-    }
-    .visual-content p {
-        font-size: 10px;
-        margin-top: 16px;
-    }
-    .circle {
-        width: 64px;
-        height: 64px;
-        margin-bottom: 20px;
-    }
-    .circle span {
-        font-size: 34px;
-    }
-    .floating-card {
-        padding: 12px;
+        height: 460px;
         gap: 10px;
-    }
-    .card-one {
-        top: 36px;
-    }
-    .card-two {
-        bottom: 22px;
     }
     .about-grid,
 .services-grid {
