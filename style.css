@@ -1107,6 +1107,13 @@ a.work-media:hover,
     background: var(--card);
 }
 
+.ads-card-wide {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 48px;
+}
+
 .ads-card h4 {
     font-family: var(--font-display);
     font-size: 20px;
@@ -1208,7 +1215,8 @@ a.work-media:hover,
 }
 
 @media (max-width: 900px) {
-    .ads-grid {
+    .ads-grid,
+    .ads-card-wide {
         grid-template-columns: minmax(0, 1fr);
     }
 }
@@ -1220,6 +1228,11 @@ a.work-media:hover,
 
     .ads-stats dd {
         font-size: 28px;
+    }
+
+    .ads-table th,
+    .ads-table td {
+        padding-left: 8px;
     }
 
     .work-grid-web,
@@ -1511,5 +1524,15 @@ a.work-media:hover,
 @media (max-width: 700px) {
     .work-grid-landing {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .ads-stats dd {
+        font-size: 24px;
+    }
+
+    .ads-table {
+        font-size: 13px;
     }
 }
