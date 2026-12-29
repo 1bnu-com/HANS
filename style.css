@@ -1539,3 +1539,50 @@ a.work-media:hover,
         font-size: 24px;
     }
 }
+
+.chatbot-card {
+    margin-top: 28px;
+}
+
+.chatbot-lead {
+    max-width: 68ch;
+    margin: 20px 0 28px;
+    line-height: 1.7;
+}
+
+.chatbot-card h5 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.chatbot-parts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 32px;
+    margin-top: 14px;
+}
+
+.chatbot-parts div {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.chatbot-parts dt {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.chatbot-parts dd {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    .chatbot-parts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
