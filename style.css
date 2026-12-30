@@ -162,7 +162,7 @@ nav a.active {
     overflow: hidden;
     padding-top: 80px;
     isolation: isolate;
-    padding: 140px 0 80px;
+    padding: 108px 0 48px;
 }
 
 .hero-content {
@@ -181,7 +181,7 @@ nav a.active {
     border-radius: 30px;
     font-size: 12px;
     color: #c2cac6;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
     background: rgba(200, 239, 104, .04);
 }
 
@@ -202,7 +202,7 @@ nav a.active {
 
 .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(48px, 5.7vw, 80px);
+    font-size: clamp(44px, 4.5vw, 66px);
     line-height: 1.06;
     letter-spacing: -.055em;
     text-wrap: balance;
@@ -213,10 +213,10 @@ nav a.active {
 }
 
 .hero-description {
-    max-width: 52ch;
+    max-width: 46ch;
     color: var(--muted);
-    line-height: 1.8;
-    margin: 26px 0 30px;
+    line-height: 1.7;
+    margin: 20px 0 24px;
     font-size: 16px;
 }
 
@@ -258,25 +258,42 @@ nav a.active {
     border-color: var(--accent);
 }
 
-.social-icons {
-    display: flex;
-    gap: 10px;
-    margin-top: 24px;
+.hero-proof {
+    max-width: 520px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
 }
 
-.social-icons a {
+.hero-proof p {
     color: var(--muted);
-    transition: .3s;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
+    font-size: 13px;
 }
 
-.social-icons a:hover {
-    color: var(--accent);
+.hero-proof dl {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-top: 10px;
+}
+
+.hero-proof dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+
+.hero-proof dd {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.hero-proof dt {
+    color: var(--muted);
+    font-size: 13px;
 }
 
 
@@ -368,7 +385,7 @@ nav a.active {
 /* ================= SECTION ================= */
 
 .section-heading span {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--accent);
     letter-spacing: 3px;
 }
@@ -461,7 +478,7 @@ nav a.active {
 }
 
 .stats span {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 
@@ -525,7 +542,7 @@ nav a.active {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--accent);
     margin-top: auto;
     padding-top: 20px;
@@ -647,14 +664,6 @@ body.menu-open {
     pointer-events: none;
 }
 
-/* Social campaign board */
-
-/* Brand identity board */
-
-/* Content creator board */
-
-/* Landing page browser */
-
 
 /* ================= TOOLS ================= */
 
@@ -667,7 +676,7 @@ body.menu-open {
 .tools-title {
     text-align: center;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 3px;
     margin-bottom: 35px;
 }
@@ -716,7 +725,7 @@ body.menu-open {
 }
 
 .contact-content > span {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--accent);
     letter-spacing: 3px;
 }
@@ -802,7 +811,7 @@ footer {
 .copyright {
     text-align: center;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     padding: 35px 0 25px;
     margin-top: 35px;
     border-top: 1px solid var(--border);

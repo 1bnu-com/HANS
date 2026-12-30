@@ -62,7 +62,7 @@ navLinks.forEach(link => {
 
 // ================= ACTIVE NAV =================
 
-const sections = document.querySelectorAll("section.section, section.hero");
+const sections = document.querySelectorAll("section.section[id], section.hero");
 const links = document.querySelectorAll("nav a");
 
 window.addEventListener("scroll", () => {

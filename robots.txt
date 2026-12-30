@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hans-portofolio-rust.vercel.app/sitemap.xml
